@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { TransactionProvider } from './context/TransactionContext';
 import { SettingsProvider, useSettings } from './context/SettingsContext';
-import Transactions from './features/transactions/Transactions';
 import Dashboard from './features/dashboard/Dashboard';
-import Settings from './features/settings/Settings';
+const Transactions = lazy(() => import('./features/transactions/Transactions'));
+const Settings = lazy(() => import('./features/settings/Settings'));
 
 function Layout() {
   const [page, setPage] = useState(() =>
@@ -16,7 +16,9 @@ function Layout() {
       <nav>{['Dashboard', 'Transactions', 'Settings'].map(name =>
         <button key={name} onClick={() => setPage(name)}>{name}</button>
       )}</nav>
-      {page === 'Dashboard' ? <Dashboard budget={budget} /> : page === 'Transactions' ? <Transactions /> : <Settings />}
+      <Suspense fallback={<p role="status">Loading feature...</p>}>
+        {page === 'Dashboard' ? <Dashboard budget={budget} /> : page === 'Transactions' ? <Transactions /> : <Settings />}
+      </Suspense>
     </main></div>
   );
 }
