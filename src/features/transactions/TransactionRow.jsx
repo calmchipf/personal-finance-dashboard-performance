@@ -1,6 +1,7 @@
+import { memo } from 'react';
 import { money } from '../../shared/finance';
 
-export default function TransactionRow({ transaction: t, onDelete, index }) {
+function TransactionRow({ transaction: t, onDelete, index }) {
   return (
     <tr data-transaction-row aria-rowindex={index + 2}>
       <td>{t.date}</td>
@@ -11,3 +12,5 @@ export default function TransactionRow({ transaction: t, onDelete, index }) {
     </tr>
   );
 }
+
+export default memo(TransactionRow);

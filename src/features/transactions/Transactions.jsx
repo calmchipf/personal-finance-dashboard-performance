@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useTransactions } from '../../context/TransactionContext';
 import LoadState from '../../shared/LoadState';
 import TransactionsView from './TransactionsView';
@@ -12,8 +12,12 @@ export default function Transactions() {
   const [sort, setSort] = useState('date');
   const [showHelp, setShowHelp] = useState(false);
 
-  const visible = selectTransactions(rows, selectedMonth, filter, query, sort);
-  const months = getMonths(rows);
+  const visible = useMemo(
+    () => selectTransactions(rows, selectedMonth, filter, query, sort),
+    [rows, selectedMonth, filter, query, sort]
+  );
+  const months = useMemo(() => getMonths(rows), [rows]);
+  const deleteRow = useCallback(id => remove(id), [remove]);
 
   return (
     <LoadState status={status} error={error} onRetry={load}>
@@ -23,7 +27,7 @@ export default function Transactions() {
         selectedMonth={selectedMonth} setMonth={setMonth}
         query={query} setQuery={setQuery} sort={sort} setSort={setSort}
         showHelp={showHelp} setShowHelp={setShowHelp}
-        onAdd={add} onDelete={id => remove(id)} onFail={() => load(true)}
+        onAdd={add} onDelete={deleteRow} onFail={() => load(true)}
       />
     </LoadState>
   );

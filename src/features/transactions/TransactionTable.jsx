@@ -1,6 +1,7 @@
+import { memo } from 'react';
 import TransactionRow from './TransactionRow';
 
-export default function TransactionTable({ rows, onDelete, viewportRef }) {
+function TransactionTable({ rows, onDelete, viewportRef }) {
   return (
     <div className="transaction-viewport" id="transaction-viewport" ref={viewportRef}>
       <table className="transaction-table" aria-rowcount={rows.length + 1}>
@@ -16,3 +17,5 @@ export default function TransactionTable({ rows, onDelete, viewportRef }) {
     </div>
   );
 }
+
+export default memo(TransactionTable);

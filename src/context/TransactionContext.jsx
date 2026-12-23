@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useReducer, useRef } from 'react';
+import { createContext, useContext, useEffect, useReducer, useRef, useCallback } from 'react';
 import { getTransactions } from '../services/transactionApi';
 const TransactionContext = createContext(null);
 const initial = { rows: [], status: 'loading', error: '' };
@@ -26,8 +26,8 @@ export function TransactionProvider({ children }) {
     }
   }
   useEffect(() => { load(); return () => { request.current++; }; }, []);
-  const add = row => dispatch({ type: 'add', row: { ...row, id: crypto.randomUUID() } });
-  const remove = id => dispatch({ type: 'delete', id });
+  const add = useCallback(row => dispatch({ type: 'add', row: { ...row, id: crypto.randomUUID() } }), []);
+  const remove = useCallback(id => dispatch({ type: 'delete', id }), []);
   return <TransactionContext.Provider value={{ ...state, load, add, remove }}>{children}</TransactionContext.Provider>;
 }
 export function useTransactions() { return useContext(TransactionContext); }
